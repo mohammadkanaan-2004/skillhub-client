@@ -1,0 +1,60 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  /* Brand colors — from Figma */
+  --primary:      #645EFB;
+  --primaryDark:  #4B41E1;
+  --primaryLight: #EFF4FF;
+
+  /* Surface */
+  --bg:      #F8F9FF;
+  --surface: #FFFFFF;
+  --border:  #D8E2F5;
+
+  /* Text */
+  --text:    #0B1C30;
+  --muted:   #6B7693;
+  --inverse: #FFFFFF;
+
+  /* Sidebar backgrounds */
+  --admin-sidebar-bg:   #E5EEFF;
+  --student-sidebar-bg: #EFF4FF;
+
+  /* Table / filter strip */
+  --table-header-bg: #EFF4FF;
+
+  /* Stat icon accent fills */
+  --stat-green:  #6FFBBE;
+  --stat-purple: #E2DFFF;
+  --stat-blue:   #DAE2FD;
+
+  /* Dark hero card */
+  --dark-card: #131B2E;
+
+  /* Status */
+  --success: #22C55E;
+  --error:   #EF4444;
+  --warning: #F59E0B;
+
+  /* Radius */
+  --r-sm: 8px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+
+  /* Spacing */
+  --s-1: 8px;
+  --s-2: 12px;
+  --s-3: 16px;
+  --s-4: 20px;
+  --s-5: 24px;
+  --s-6: 32px;
+
+  /* Shadow */
+  --shadow:      0 2px 12px rgba(11, 28, 48, 0.07);
+  --shadowMd:    0 6px 24px rgba(11, 28, 48, 0.10);
+  --shadowHover: 0 10px 30px rgba(100, 94, 251, 0.18);
+
+  /* Sidebar */
+  --sidebar-w: 280px;
+}
