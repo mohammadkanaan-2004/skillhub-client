@@ -1,0 +1,302 @@
+/* ── Root ── */
+.lp { display: flex; flex-direction: column; min-height: 100vh; background: #fff; font-family: "Inter", sans-serif; color: var(--text); }
+
+/* ══════════════════════════════════════
+   NAVBAR
+══════════════════════════════════════ */
+.lpNav        { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(0,0,0,0.07); }
+.lpNavInner   { max-width: 1200px; margin: 0 auto; padding: 0 32px; height: 66px; display: flex; align-items: center; gap: 40px; }
+.lpLogo       {
+  font-size: 20px; font-weight: 900; letter-spacing: -0.5px; flex-shrink: 0; text-decoration: none;
+  background: linear-gradient(135deg, #4b41e1 0%, #7c3aed 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.lpNavLinks   { display: flex; gap: 28px; flex: 1; }
+.lpNavLink    { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: none; transition: color 0.15s; }
+.lpNavLink:hover { color: var(--text); }
+.lpNavActions { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.lpNavLogin   { font-size: 14px; font-weight: 600; color: var(--text); text-decoration: none; padding: 8px 16px; border-radius: var(--r-md); transition: background 0.15s; }
+.lpNavLogin:hover { background: var(--primaryLight); color: var(--primary); }
+.lpNavCta     {
+  font-size: 14px; font-weight: 700; color: #fff; text-decoration: none; padding: 9px 22px; border-radius: var(--r-md);
+  background: linear-gradient(135deg, #4b41e1 0%, #7c3aed 100%);
+  box-shadow: 0 4px 14px rgba(100,94,251,0.35); transition: opacity 0.15s, box-shadow 0.15s;
+}
+.lpNavCta:hover { opacity: 0.9; box-shadow: 0 6px 20px rgba(100,94,251,0.45); }
+
+/* ══════════════════════════════════════
+   HERO
+══════════════════════════════════════ */
+.lpHero        {
+  max-width: 1200px; margin: 0 auto; padding: 88px 32px 72px;
+  display: grid; grid-template-columns: 1fr 480px; gap: 60px; align-items: center;
+  position: relative;
+}
+
+/* Decorative orbs */
+.lpHeroOrb  { position: absolute; border-radius: 50%; pointer-events: none; z-index: 0; }
+.lpHeroOrb1 { width: 560px; height: 560px; background: radial-gradient(circle, rgba(100,94,251,0.10) 0%, transparent 68%); top: -80px; right: -60px; }
+.lpHeroOrb2 { width: 380px; height: 380px; background: radial-gradient(circle, rgba(124,58,237,0.08) 0%, transparent 68%); bottom: 0; left: -80px; }
+.lpHeroOrb3 { width: 200px; height: 200px; background: radial-gradient(circle, rgba(163,230,53,0.10) 0%, transparent 68%); top: 20%; left: 38%; }
+
+.lpHeroLeft    { display: flex; flex-direction: column; gap: 24px; position: relative; z-index: 1; }
+
+.lpHeroBadge   {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; font-weight: 700; color: var(--primary);
+  background: var(--primaryLight); padding: 6px 16px; border-radius: 999px;
+  letter-spacing: 1px; width: fit-content;
+  border: 1px solid rgba(100,94,251,0.2);
+}
+.lpHeroBadgeDot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--primary); flex-shrink: 0;
+  box-shadow: 0 0 0 2px rgba(100,94,251,0.25);
+}
+
+.lpHeroH1      { font-size: 56px; font-weight: 900; line-height: 1.1; color: var(--text); margin: 0; letter-spacing: -1.8px; }
+.lpHeroH1Accent {
+  background: linear-gradient(135deg, #4b41e1 0%, #7c3aed 60%, #a855f7 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  display: block;
+}
+
+.lpHeroP       { font-size: 16px; color: var(--muted); line-height: 1.75; margin: 0; max-width: 480px; }
+.lpHeroBtns    { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.lpBtnPrimary  {
+  font-size: 15px; font-weight: 700; color: #fff; text-decoration: none; padding: 13px 28px; border-radius: var(--r-lg);
+  background: linear-gradient(135deg, #4b41e1 0%, #7c3aed 100%);
+  box-shadow: 0 4px 18px rgba(100,94,251,0.38); transition: opacity 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.lpBtnPrimary:hover { opacity: 0.91; box-shadow: 0 6px 24px rgba(100,94,251,0.50); transform: translateY(-1px); }
+
+.lpBtnOutline  {
+  font-size: 15px; font-weight: 600; color: var(--text); background: transparent; text-decoration: none;
+  padding: 13px 28px; border-radius: var(--r-lg); border: 1.5px solid var(--border); transition: all 0.15s;
+}
+.lpBtnOutline:hover { border-color: var(--primary); color: var(--primary); background: var(--primaryLight); }
+
+/* Social proof */
+.lpSocialProof  { display: flex; align-items: center; gap: 12px; }
+.lpAvatarRow    { display: flex; }
+.lpAvatarImg    { width: 36px; height: 36px; border-radius: 50%; border: 2.5px solid #fff; object-fit: cover; margin-left: -10px; box-shadow: 0 2px 6px rgba(0,0,0,0.14); }
+.lpAvatarRow .lpAvatarImg:first-child { margin-left: 0; }
+.lpSocialText   { font-size: 13px; color: var(--muted); }
+.lpSocialText strong { color: var(--text); }
+
+/* Hero right visual */
+.lpHeroRight   { display: flex; justify-content: center; position: relative; z-index: 1; }
+.lpHeroVisual  { position: relative; width: 100%; max-width: 480px; }
+.lpHeroImgGlow {
+  position: absolute; inset: -24px;
+  background: radial-gradient(ellipse at center, rgba(100,94,251,0.18) 0%, transparent 68%);
+  z-index: 0; border-radius: 40px;
+}
+.lpHeroImg     { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 24px; box-shadow: 0 24px 70px rgba(11,28,48,0.22); display: block; position: relative; z-index: 1; }
+
+/* Floating course card */
+.lpFloatingCard  {
+  position: absolute; bottom: -20px; left: -24px; background: #fff; border-radius: 16px;
+  padding: 14px 18px 26px; box-shadow: 0 12px 40px rgba(11,28,48,0.16);
+  display: flex; align-items: center; gap: 12px; min-width: 240px; z-index: 2;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+.lpFloatingIcon  { font-size: 24px; flex-shrink: 0; }
+.lpFloatingTitle { font-size: 13px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.lpFloatingMeta  { font-size: 11px; color: var(--muted); }
+.lpFloatingProg  { position: absolute; bottom: 10px; left: 18px; right: 18px; height: 4px; background: var(--border); border-radius: 4px; }
+.lpFloatingProgFill { height: 100%; width: 62%; background: linear-gradient(90deg, #4b41e1, #7c3aed); border-radius: 4px; }
+
+/* Floating stats card */
+.lpFloatingStats   {
+  position: absolute; top: -16px; right: -20px; background: #fff; border-radius: 16px;
+  padding: 16px 22px; box-shadow: 0 12px 40px rgba(11,28,48,0.16); text-align: center; z-index: 2;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+.lpFloatStat       { display: flex; align-items: center; gap: 2px; justify-content: center; }
+.lpFloatStatNum    { font-size: 26px; font-weight: 900; color: var(--text); letter-spacing: -0.5px; }
+.lpFloatStatStar   { font-size: 22px; color: #f59e0b; }
+.lpFloatStatLabel  { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 3px; }
+
+/* ══════════════════════════════════════
+   STATS BAR
+══════════════════════════════════════ */
+.lpStatsBar   {
+  background: linear-gradient(135deg, #110a38 0%, #2a1a72 45%, #5b3fc8 100%);
+  padding: 0 32px; display: flex; justify-content: center;
+}
+.lpStatWrap   { display: flex; align-items: center; }
+.lpStatItem   { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 36px 56px; }
+.lpStatNum    { font-size: 36px; font-weight: 900; color: #fff; letter-spacing: -1.2px; }
+.lpStatLabel  { font-size: 12px; color: rgba(255,255,255,0.55); font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.lpStatDivider { width: 1px; height: 48px; background: rgba(255,255,255,0.15); flex-shrink: 0; }
+
+/* ══════════════════════════════════════
+   SECTIONS SHARED
+══════════════════════════════════════ */
+.lpSection     { padding: 80px 32px; }
+.lpSectionInner { max-width: 1200px; margin: 0 auto; }
+.lpSectionHead  { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 44px; gap: 20px; flex-wrap: wrap; }
+.lpSectionBadge {
+  display: inline-block; font-size: 11px; font-weight: 700; color: var(--primary);
+  background: var(--primaryLight); padding: 5px 14px; border-radius: 999px;
+  letter-spacing: 1px; margin-bottom: 12px; border: 1px solid rgba(100,94,251,0.2);
+}
+.lpSectionTitle { font-size: 38px; font-weight: 900; color: var(--text); margin: 0 0 8px; letter-spacing: -1px; }
+.lpSectionSub   { font-size: 15px; color: var(--muted); margin: 0; max-width: 500px; line-height: 1.65; }
+.lpViewAll      { font-size: 14px; font-weight: 700; color: var(--primary); text-decoration: none; white-space: nowrap; padding: 10px 20px; border: 1.5px solid rgba(100,94,251,0.25); border-radius: var(--r-md); transition: all 0.15s; }
+.lpViewAll:hover { background: var(--primaryLight); border-color: var(--primary); }
+
+/* ══════════════════════════════════════
+   COURSE CARDS
+══════════════════════════════════════ */
+.lpCourseGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+
+.lpCourseCard {
+  background: #fff; border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
+  box-shadow: 0 2px 12px rgba(11,28,48,0.06); transition: box-shadow 0.25s, transform 0.25s, border-color 0.25s; cursor: pointer;
+}
+.lpCourseCard:hover { box-shadow: 0 20px 52px rgba(100,94,251,0.14); transform: translateY(-5px); border-color: rgba(100,94,251,0.25); }
+
+.lpCourseThumb  { height: 210px; position: relative; overflow: hidden; }
+.lpThumbImg     { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+.lpCourseCard:hover .lpThumbImg { transform: scale(1.04); }
+
+.lpThumbOverlay { position: absolute; inset: 0; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; padding: 16px; background: linear-gradient(180deg, rgba(0,0,0,0.22) 0%, transparent 55%); }
+.lpCourseCat    { font-size: 11px; font-weight: 700; color: #fff; background: rgba(255,255,255,0.18); backdrop-filter: blur(8px); padding: 5px 13px; border-radius: 999px; letter-spacing: 0.5px; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.28); }
+.lpCourseRating { font-size: 12px; font-weight: 700; color: #fff; background: rgba(0,0,0,0.38); backdrop-filter: blur(8px); padding: 5px 11px; border-radius: 999px; }
+
+.lpCourseBody   { padding: 22px 22px 18px; display: flex; flex-direction: column; gap: 8px; }
+.lpCourseTitle  { font-size: 18px; font-weight: 800; color: var(--text); margin: 0; line-height: 1.3; letter-spacing: -0.3px; }
+.lpCourseDesc   { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 0; }
+.lpCourseFooter { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--border); margin-top: 4px; }
+.lpCourseDuration { font-size: 12px; color: var(--muted); font-weight: 500; }
+.lpCoursePrice  {
+  font-size: 22px; font-weight: 900; letter-spacing: -0.5px;
+  background: linear-gradient(135deg, #4b41e1 0%, #7c3aed 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+
+/* ══════════════════════════════════════
+   HOW IT WORKS
+══════════════════════════════════════ */
+.lpHowSection  { background: linear-gradient(180deg, #fafaff 0%, #f3f2ff 100%); padding: 80px 32px; }
+.lpHowHead     { text-align: center; margin-bottom: 52px; }
+.lpStepsRow    { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.lpStep        {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;
+  background: #fff; border: 1px solid var(--border); border-radius: 20px; padding: 32px 24px;
+  box-shadow: 0 2px 10px rgba(11,28,48,0.05); transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+  position: relative;
+}
+.lpStep:hover { box-shadow: 0 16px 44px rgba(100,94,251,0.13); transform: translateY(-5px); border-color: rgba(100,94,251,0.25); }
+
+.lpStepNum     {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, #4b41e1 0%, #7c3aed 100%);
+  color: #fff; font-size: 15px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 20px rgba(100,94,251,0.38); flex-shrink: 0;
+}
+.lpStepTitle   { font-size: 16px; font-weight: 800; color: var(--text); }
+.lpStepDesc    { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+/* ══════════════════════════════════════
+   CTA
+══════════════════════════════════════ */
+.lpCta        { padding: 40px 32px 80px; }
+.lpCtaInner   {
+  max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 1fr;
+  border-radius: 28px; overflow: hidden; box-shadow: 0 24px 70px rgba(11,28,48,0.16);
+}
+.lpCtaLeft    {
+  background: linear-gradient(148deg, #110a38 0%, #2a1a72 42%, #5b3fc8 78%, #7c5ce7 100%);
+  padding: 64px 56px; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 20px;
+}
+.lpCtaOrb     { position: absolute; border-radius: 50%; pointer-events: none; }
+.lpCtaOrb1    { width: 380px; height: 380px; background: radial-gradient(circle, rgba(130,100,255,0.38) 0%, transparent 68%); top: -120px; right: -100px; }
+.lpCtaOrb2    { width: 280px; height: 280px; background: radial-gradient(circle, rgba(200,150,255,0.22) 0%, transparent 68%); bottom: -60px; left: -60px; }
+.lpCtaBadge   {
+  display: inline-block; font-size: 10px; font-weight: 700;
+  color: rgba(255,255,255,0.8); background: rgba(255,255,255,0.12);
+  border: 1px solid rgba(255,255,255,0.2); padding: 5px 14px;
+  border-radius: 999px; letter-spacing: 1px; width: fit-content; position: relative; z-index: 1;
+}
+.lpCtaTitle   { font-size: 36px; font-weight: 900; color: #fff; line-height: 1.2; margin: 0; letter-spacing: -1px; position: relative; z-index: 1; }
+.lpCtaSub     { font-size: 15px; color: rgba(255,255,255,0.70); line-height: 1.70; margin: 0; position: relative; z-index: 1; max-width: 360px; }
+.lpCtaBtn     {
+  display: inline-block; font-size: 15px; font-weight: 700; color: var(--primary);
+  background: #fff; text-decoration: none; padding: 14px 28px; border-radius: var(--r-lg);
+  width: fit-content; position: relative; z-index: 1; transition: all 0.15s;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+}
+.lpCtaBtn:hover { background: #f3f2ff; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+.lpCtaRight        { background: #f3f2ff; padding: 56px 48px; display: flex; flex-direction: column; gap: 14px; justify-content: center; }
+.lpCtaRightIcon    { font-size: 40px; }
+.lpCtaRightTitle   { font-size: 22px; font-weight: 800; color: var(--text); margin: 0; letter-spacing: -0.5px; }
+.lpCtaRightSub     { font-size: 14px; color: var(--muted); line-height: 1.65; margin: 0; }
+.lpCtaEmailRow     { display: flex; gap: 8px; margin-top: 4px; }
+.lpCtaEmailInput   {
+  flex: 1; border: 1.5px solid var(--border); border-radius: 10px; padding: 12px 16px;
+  font-size: 14px; color: var(--text); outline: none; font-family: inherit; background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.lpCtaEmailInput::placeholder { color: var(--muted); }
+.lpCtaEmailInput:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(100,94,251,0.12); }
+.lpCtaEmailBtn     {
+  background: linear-gradient(135deg, #4b41e1 0%, #7c3aed 100%);
+  color: #fff; border: none; width: 48px; border-radius: 10px; font-size: 18px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(100,94,251,0.35); transition: opacity 0.15s;
+}
+.lpCtaEmailBtn:hover { opacity: 0.88; }
+.lpCtaSubscribed { font-size: 15px; font-weight: 600; color: #16a34a; background: #dcfce7; padding: 12px 20px; border-radius: 10px; border: 1px solid #86efac; text-align: center; }
+.lpCtaRightNote { font-size: 12px; color: var(--muted); margin-top: -4px; }
+
+/* ══════════════════════════════════════
+   FOOTER
+══════════════════════════════════════ */
+.lpFooter       { border-top: 1px solid var(--border); padding: 36px 32px 0; }
+.lpFooterInner  { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; padding-bottom: 28px; }
+.lpFooterBrand  { display: flex; flex-direction: column; gap: 4px; }
+.lpFooterLogo   {
+  font-size: 20px; font-weight: 900; letter-spacing: -0.5px; text-decoration: none;
+  background: linear-gradient(135deg, #4b41e1 0%, #7c3aed 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.lpFooterTagline { font-size: 12px; color: var(--muted); font-weight: 500; }
+.lpFooterLinks  { display: flex; gap: 32px; }
+.lpFooterLinks a { font-size: 14px; color: var(--muted); text-decoration: none; font-weight: 500; transition: color 0.15s; }
+.lpFooterLinks a:hover { color: var(--primary); }
+.lpFooterBottom { text-align: center; font-size: 12px; color: var(--muted); max-width: 1200px; margin: 0 auto; padding: 18px 0; border-top: 1px solid var(--border); }
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media (max-width: 1024px) {
+  .lpHero        { grid-template-columns: 1fr; padding: 64px 24px 52px; }
+  .lpHeroRight   { display: none; }
+  .lpCourseGrid  { grid-template-columns: 1fr 1fr; }
+  .lpCtaInner    { grid-template-columns: 1fr; }
+  .lpStepsRow    { grid-template-columns: repeat(2, 1fr); }
+  .lpHeroH1      { font-size: 48px; }
+}
+@media (max-width: 700px) {
+  .lpHeroH1      { font-size: 36px; letter-spacing: -1px; }
+  .lpNavLinks    { display: none; }
+  .lpCourseGrid  { grid-template-columns: 1fr; }
+  .lpStatItem    { padding: 28px 24px; }
+  .lpStatNum     { font-size: 28px; }
+  .lpStatsBar    { flex-wrap: wrap; justify-content: center; }
+  .lpStatDivider { display: none; }
+  .lpSectionHead { flex-direction: column; align-items: flex-start; }
+  .lpStepsRow    { grid-template-columns: 1fr; }
+  .lpCtaLeft     { padding: 44px 28px; }
+  .lpCtaRight    { padding: 40px 28px; }
+  .lpSection, .lpHowSection { padding: 52px 20px; }
+  .lpCta         { padding: 24px 20px 52px; }
+  .lpSectionTitle { font-size: 30px; }
+  .lpCtaTitle    { font-size: 28px; }
+}
