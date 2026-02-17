@@ -1,0 +1,2 @@
+.selectInputGroup { display: flex; flex-direction: column; gap: 4px; }
+.selectEl { appearance: none; cursor: pointer; }

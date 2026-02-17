@@ -1,0 +1,4 @@
+.profileCard      { }
+.profileCardTitle { font-size: 15px; font-weight: 700; margin-bottom: var(--s-4); padding-bottom: var(--s-2); border-bottom: 1px solid var(--border); }
+.profileCardBody  { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+@media (max-width: 600px) { .profileCardBody { grid-template-columns: 1fr; } }
