@@ -1,0 +1,94 @@
+.sidebar {
+  width: var(--sidebar-w);
+  min-height: 100vh;
+  background: var(--admin-sidebar-bg);
+  border-right: 1px solid #C8D9F5;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.sidebarBrand {
+  padding: 32px 16px 24px;
+}
+.sidebarLogo {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+.sidebarRole {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sidebarNav {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 16px;
+  gap: 2px;
+}
+
+.sideNavLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 400;
+  text-decoration: none;
+  border-radius: var(--r-md);
+  transition: background 0.15s, color 0.15s;
+}
+.sideNavLink:hover   { background: rgba(100, 94, 251, 0.08); color: var(--primary); }
+.sideNavLink.isActive {
+  background: var(--text);
+  color: #fff;
+  font-weight: 600;
+}
+
+.sidebarSpacer { flex: 1; }
+
+.sidebarFooter {
+  padding: 16px;
+  border-top: 1px solid #C8D9F5;
+}
+
+.sidebarUser {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.sidebarAvatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--stat-blue);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.sidebarUserName  { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.2; }
+.sidebarUserRole  { font-size: 11px; color: var(--muted); }
+
+.logoutBtn {
+  width: 100%;
+  background: transparent;
+  border: 1px solid #C8D9F5;
+  color: var(--muted);
+  padding: 8px;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.logoutBtn:hover { background: rgba(100, 94, 251, 0.08); color: var(--primary); border-color: var(--primary); }
