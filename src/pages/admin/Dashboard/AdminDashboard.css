@@ -1,0 +1,56 @@
+.adPage { display: flex; flex-direction: column; gap: var(--s-5); }
+
+/* Header */
+.adHeader        { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--s-3); padding-bottom: var(--s-4); border-bottom: 1px solid var(--border); }
+.adHeaderLeft    { display: flex; align-items: center; gap: 16px; }
+.adAvatar        { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); flex-shrink: 0; }
+.adTitle         { font-size: 32px; font-weight: 700; color: var(--text); margin: 0 0 2px; }
+.adSubtitle      { font-size: 14px; color: var(--muted); margin: 0; }
+.adHeaderActions { display: flex; gap: var(--s-2); align-items: center; }
+.adBtnOutline    { padding: 9px 18px; border: 1px solid var(--border); background: transparent; color: var(--text); border-radius: var(--r-md); font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.15s; }
+.adBtnOutline:hover { border-color: var(--primary); color: var(--primary); }
+.adBtnFilled     { padding: 9px 18px; border: none; background: var(--primaryDark); color: #fff; border-radius: var(--r-md); font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+.adBtnFilled:hover { background: var(--primary); }
+
+/* KPI cards */
+.adKpiRow    { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); }
+.adKpiCard   { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow); padding: var(--s-5); display: flex; flex-direction: column; gap: var(--s-1); }
+.adKpiIcon   { width: 48px; height: 48px; border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; margin-bottom: 8px; }
+.adKpiLabel  { font-size: 12px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+.adKpiValue  { font-size: 34px; font-weight: 700; color: var(--text); line-height: 1; }
+.adKpiSub    { font-size: 12px; color: var(--muted); }
+
+/* Middle row */
+.adMidRow         { display: grid; grid-template-columns: 1fr 320px; gap: var(--s-4); }
+.adChartCard      { display: flex; flex-direction: column; }
+.adChartHeader    { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--s-4); }
+.adChartTitle     { font-size: 18px; font-weight: 600; color: var(--text); }
+.adChartMeta      { font-size: 12px; color: var(--muted); }
+
+/* Bar chart */
+.adBarChart  { display: flex; align-items: flex-end; gap: 10px; height: 160px; padding: 0 8px; }
+.adBarCol    { display: flex; flex-direction: column; align-items: center; gap: 6px; flex: 1; height: 100%; justify-content: flex-end; }
+.adBar       { width: 100%; background: linear-gradient(180deg, var(--primary) 0%, #9B8FFF 100%); border-radius: 4px 4px 0 0; min-height: 8px; transition: height 0.5s; }
+.adBarLabel  { font-size: 11px; color: var(--muted); }
+
+/* Activity feed */
+.adActivityCard   { }
+.adActivityList   { list-style: none; display: flex; flex-direction: column; gap: var(--s-3); }
+.adActivityItem   { display: flex; align-items: flex-start; gap: var(--s-2); padding-bottom: var(--s-3); border-bottom: 1px solid var(--border); }
+.adActivityItem:last-child { border-bottom: none; padding-bottom: 0; }
+.adActivityDot    { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); flex-shrink: 0; margin-top: 4px; }
+.adActivityName   { font-size: 13px; font-weight: 600; color: var(--text); }
+.adActivityCourse { font-size: 12px; color: var(--muted); }
+.adActivityDate   { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* Table card */
+.adTableCard   { }
+.adTableHeader { display: flex; justify-content: space-between; align-items: center; }
+.adProgRow     { display: flex; align-items: center; gap: 8px; }
+.adProgTrack   { width: 80px; height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.adProgFill    { height: 100%; background: var(--primary); border-radius: 999px; }
+
+@media (max-width: 900px) {
+  .adKpiRow { grid-template-columns: 1fr; }
+  .adMidRow { grid-template-columns: 1fr; }
+}
