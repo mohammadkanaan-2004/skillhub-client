@@ -1,0 +1,92 @@
+/* Full-page immersive layout */
+.cvWrap    { display: flex; flex: 1; min-height: 600px; overflow: hidden; background: var(--bg); }
+.cvLoading { display: flex; align-items: center; justify-content: center; height: 100%; font-size: 16px; color: var(--muted); }
+
+/* ══════════════════════════════════════
+   LEFT CURRICULUM SIDEBAR
+══════════════════════════════════════ */
+.cvSidebar  { width: 280px; flex-shrink: 0; background: var(--dark-card); display: flex; flex-direction: column; overflow-y: auto; border-right: 1px solid rgba(255,255,255,0.06); }
+
+.cvSideHead { display: flex; justify-content: space-between; align-items: center; padding: 22px 20px 14px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.cvSideStudent { font-size: 13px; font-weight: 700; color: #fff; }
+.cvSideNewBadge { font-size: 10px; font-weight: 700; color: var(--primary); background: rgba(100,94,251,0.25); padding: 2px 10px; border-radius: 999px; border: 1px solid rgba(100,94,251,0.4); }
+
+.cvCurriculumLabel { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.3); letter-spacing: 1px; text-transform: uppercase; padding: 16px 20px 8px; }
+
+.cvLessonList { list-style: none; padding: 0 0 16px; margin: 0; flex: 1; }
+.cvLessonItem { display: flex; align-items: center; gap: 12px; padding: 12px 20px; cursor: pointer; border-left: 3px solid transparent; transition: background 0.15s, border-color 0.15s; }
+.cvLessonItem:hover { background: rgba(255,255,255,0.04); }
+.cvLessonActive { background: rgba(100,94,251,0.1) !important; border-left-color: var(--primary); }
+
+.cvLessonNum   { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.3); width: 22px; flex-shrink: 0; }
+.cvLessonMeta  { flex: 1; min-width: 0; }
+.cvLessonTitle { font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.82); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 2px; }
+.cvLessonSub   { font-size: 11px; color: rgba(255,255,255,0.32); }
+.cvQuizBadge   { font-size: 10px; font-weight: 700; color: #f59e0b; background: rgba(245,158,11,0.15); padding: 1px 8px; border-radius: 999px; }
+.cvLessonPlayDot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); flex-shrink: 0; }
+
+.cvSideFooter { padding: 16px 20px; border-top: 1px solid rgba(255,255,255,0.06); }
+.cvGoClassBtn { width: 100%; background: var(--primary); color: #fff; border: none; border-radius: var(--r-md); padding: 10px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+.cvGoClassBtn:hover { background: var(--primaryDark); }
+
+/* ══════════════════════════════════════
+   MAIN CONTENT
+══════════════════════════════════════ */
+.cvMain   { flex: 1; overflow-y: auto; display: flex; flex-direction: column; min-width: 0; }
+
+.cvPlayer { background: #000; }
+.cvPlayerBg { aspect-ratio: 16/9; max-height: 400px; background: linear-gradient(135deg, #0d0d1a 0%, #1a1035 50%, #2d1b69 100%); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.cvPlayerBg::before { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at center, rgba(100,94,251,0.18) 0%, transparent 65%); }
+.cvPlayBtn { width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,0.12); border: 2px solid rgba(255,255,255,0.25); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s, transform 0.15s; position: relative; z-index: 1; }
+.cvPlayBtn:hover { background: rgba(100,94,251,0.6); transform: scale(1.08); }
+.cvPlayerBar  { height: 3px; background: rgba(255,255,255,0.1); }
+.cvPlayerFill { height: 100%; background: var(--primary); transition: width 0.3s; }
+
+.cvTitleRow    { display: flex; justify-content: space-between; align-items: flex-start; padding: 20px 24px 0; gap: 16px; flex-wrap: wrap; }
+.cvTitleLeft   { flex: 1; min-width: 0; }
+.cvLessonH2    { font-size: 22px; font-weight: 800; color: var(--text); margin: 0 0 8px; letter-spacing: -0.5px; }
+.cvLessonStats { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.cvStatItem    { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+.cvStatDot     { width: 3px; height: 3px; border-radius: 50%; background: var(--muted); }
+.cvTitleActions { display: flex; gap: 10px; align-items: center; flex-shrink: 0; }
+.cvResourcesBtn { display: flex; align-items: center; gap: 6px; background: var(--bg); border: 1.5px solid var(--border); color: var(--text); padding: 8px 16px; border-radius: var(--r-md); font-size: 12px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all 0.15s; letter-spacing: 0.3px; text-transform: uppercase; }
+.cvResourcesBtn:hover { border-color: var(--primary); color: var(--primary); }
+.cvNextBtn     { display: flex; align-items: center; background: var(--primary); color: #fff; border: none; padding: 8px 18px; border-radius: var(--r-md); font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+.cvNextBtn:hover:not(:disabled) { background: var(--primaryDark); }
+.cvNextBtn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.cvTabRow  { display: flex; padding: 16px 24px 0; border-bottom: 1px solid var(--border); }
+.cvTabBtn  { padding: 10px 20px; font-size: 13px; font-weight: 600; color: var(--muted); background: none; border: none; cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; transition: color 0.15s, border-color 0.15s; font-family: inherit; }
+.cvTabBtn:hover { color: var(--text); }
+.cvTabActive { color: var(--primary); border-bottom-color: var(--primary); }
+
+.cvContentRow  { display: grid; grid-template-columns: 1fr 280px; gap: 20px; padding: 20px 24px 32px; }
+
+.cvOverview    { display: flex; flex-direction: column; gap: 16px; }
+.cvOverviewTitle { font-size: 15px; font-weight: 700; color: var(--text); }
+.cvOverviewText  { font-size: 14px; color: var(--muted); line-height: 1.7; margin: 0; }
+
+.cvProgressSection { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+.cvProgressLabel { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.cvProgressRow   { display: flex; align-items: center; gap: 12px; }
+.cvSlider        { flex: 1; accent-color: var(--primary); cursor: pointer; }
+.cvSliderPct     { font-size: 14px; font-weight: 700; color: var(--text); width: 40px; text-align: right; }
+.cvSaveBtn       { align-self: flex-start; background: var(--primary); color: #fff; border: none; border-radius: var(--r-md); padding: 10px 20px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+.cvSaveBtn:hover:not(:disabled) { background: var(--primaryDark); }
+.cvSaveBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+.cvSaveBtnSuccess { background: #16a34a; }
+
+.cvResourcePanel  { display: flex; flex-direction: column; gap: 12px; }
+.cvResourceHeader { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.8px; text-transform: uppercase; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.cvResourceList   { display: flex; flex-direction: column; gap: 8px; }
+.cvResourceItem   { display: flex; align-items: center; gap: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-md); padding: 10px 12px; transition: border-color 0.15s; }
+.cvResourceItem:hover { border-color: var(--primary); }
+.cvResourceIcon   { font-size: 20px; flex-shrink: 0; }
+.cvResourceInfo   { flex: 1; min-width: 0; }
+.cvResourceName   { font-size: 12px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cvResourceSize   { font-size: 11px; color: var(--muted); }
+.cvDownloadBtn    { background: none; border: 1.5px solid var(--border); border-radius: var(--r-sm); padding: 5px; color: var(--muted); cursor: pointer; display: flex; align-items: center; transition: all 0.15s; }
+.cvDownloadBtn:hover { border-color: var(--primary); color: var(--primary); }
+
+@media (max-width: 1024px) { .cvContentRow { grid-template-columns: 1fr; } .cvResourcePanel { display: none; } }
+@media (max-width: 768px)  { .cvSidebar { display: none; } .cvTitleRow { padding: 16px 16px 0; } .cvTabRow { padding: 12px 16px 0; overflow-x: auto; } .cvContentRow { padding: 16px; } }
