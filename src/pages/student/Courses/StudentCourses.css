@@ -1,0 +1,60 @@
+.scPage    { display: flex; flex-direction: column; gap: 20px; position: relative; min-height: 100%; }
+.scLoading, .scEmpty { color: var(--muted); padding: 40px 0; text-align: center; }
+
+.scHeader  { }
+.scTitle   { font-size: 32px; font-weight: 800; color: var(--text); margin: 0 0 4px; letter-spacing: -0.8px; }
+.scSubtitle { font-size: 14px; color: var(--muted); margin: 0; }
+
+/* Search */
+.scSearchWrap  { position: relative; }
+.scSearchIcon  { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.scSearchInput { width: 100%; height: 48px; background: #f5f7ff; border: 1.5px solid var(--border); border-radius: var(--r-xl); padding: 0 20px 0 48px; font-size: 14px; color: var(--text); outline: none; font-family: inherit; box-sizing: border-box; transition: border-color 0.15s, box-shadow 0.15s; }
+.scSearchInput:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(100,94,251,0.1); background: #fff; }
+
+/* Filters */
+.scFilterRow   { display: flex; gap: 8px; flex-wrap: wrap; }
+.scFilterPill  { padding: 7px 18px; border-radius: 999px; border: 1.5px solid var(--border); background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+.scFilterPill:hover { border-color: var(--primary); color: var(--primary); }
+.scFilterActive { background: var(--text); color: #fff !important; border-color: var(--text); font-weight: 600; }
+
+/* Grid */
+.scGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+.scCard { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: box-shadow 0.2s, transform 0.2s; }
+.scCard:hover { box-shadow: var(--shadowHover); transform: translateY(-3px); }
+
+/* Thumbnails — real images */
+.scThumb    { height: 190px; position: relative; overflow: hidden; }
+.scThumbImg { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
+.scCard:hover .scThumbImg { transform: scale(1.04); }
+
+.scThumbOverlay { position: absolute; inset: 0; z-index: 1; display: flex; justify-content: space-between; align-items: flex-start; padding: 14px; background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, transparent 55%); }
+.scCatBadge { font-size: 10px; font-weight: 700; color: #fff; background: rgba(255,255,255,0.2); backdrop-filter: blur(6px); padding: 3px 10px; border-radius: 999px; letter-spacing: 0.3px; text-transform: capitalize; border: 1px solid rgba(255,255,255,0.25); }
+.scRating   { font-size: 11px; font-weight: 700; color: #fff; background: rgba(0,0,0,0.45); padding: 3px 8px; border-radius: 999px; }
+
+/* Body */
+.scBody    { padding: 16px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.scCardTitle { font-size: 15px; font-weight: 700; color: var(--text); line-height: 1.3; margin: 0; }
+.scInstructor { font-size: 12px; color: var(--muted); margin: 0; }
+.scCardFooter { display: flex; justify-content: space-between; align-items: center; padding-top: 10px; border-top: 1px solid var(--border); margin-top: auto; }
+.scPrice    { font-size: 18px; font-weight: 800; color: var(--text); letter-spacing: -0.5px; }
+.scViewBtn  { font-size: 12px; font-weight: 700; color: var(--primary); background: var(--primaryLight); border: none; cursor: pointer; padding: 6px 14px; border-radius: var(--r-md); font-family: inherit; transition: background 0.15s, color 0.15s; }
+.scViewBtn:hover { background: var(--primary); color: #fff; }
+.scViewBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+.scEnrolled { background: #dcfce7; color: #16a34a; }
+.scEnrolled:hover { background: #16a34a; color: #fff; }
+
+/* Pagination */
+.scPagination { display: flex; justify-content: center; align-items: center; gap: 6px; padding: 8px 0; }
+.scPagBtn     { width: 36px; height: 36px; border: 1.5px solid var(--border); background: var(--surface); color: var(--text); border-radius: var(--r-md); font-size: 13px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.15s; font-family: inherit; }
+.scPagBtn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.scPagBtn:disabled { opacity: 0.35; cursor: not-allowed; }
+.scPagActive { background: var(--text); color: #fff !important; border-color: var(--text) !important; }
+.scPagEllipsis { color: var(--muted); font-size: 14px; padding: 0 4px; }
+
+/* Help bubble */
+.scHelpBtn { position: fixed; bottom: 28px; right: 28px; width: 48px; height: 48px; border-radius: 50%; background: var(--primary); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(100,94,251,0.4); transition: background 0.15s, transform 0.15s; z-index: 50; }
+.scHelpBtn:hover { background: var(--primaryDark); transform: scale(1.08); }
+
+@media (max-width: 1024px) { .scGrid { grid-template-columns: repeat(2,1fr); } }
+@media (max-width: 640px)  { .scGrid { grid-template-columns: 1fr; } .scTitle { font-size: 24px; } }
