@@ -1,0 +1,54 @@
+.asPage { display: flex; flex-direction: column; gap: var(--s-5); }
+
+/* Header */
+.asHeader        { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--s-3); }
+.asTitle         { font-size: 32px; font-weight: 600; color: var(--text); }
+.asSubtitle      { font-size: 14px; color: var(--muted); margin-top: 4px; max-width: 480px; }
+.asHeaderActions { display: flex; gap: var(--s-2); align-items: center; }
+.asBtnOutline    { padding: 9px 18px; border: 1px solid var(--border); background: transparent; color: var(--text); border-radius: var(--r-md); font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.15s; }
+.asBtnOutline:hover { border-color: var(--primary); color: var(--primary); }
+.asBtnFilled     { padding: 9px 18px; border: none; background: var(--primaryDark); color: #fff; border-radius: var(--r-md); font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.15s; }
+.asBtnFilled:hover { background: var(--primary); }
+
+/* Stat cards */
+.asStatRow    { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s-4); }
+.asStatCard   { border-radius: var(--r-lg); padding: var(--s-5); display: flex; flex-direction: column; gap: 6px; }
+.asStatLabel  { font-size: 12px; font-weight: 700; color: rgba(11,28,48,0.65); text-transform: uppercase; letter-spacing: 0.5px; }
+.asStatValue  { font-size: 34px; font-weight: 700; color: var(--text); line-height: 1; }
+.asStatSub    { font-size: 12px; color: rgba(11,28,48,0.6); }
+
+/* Filters */
+.asFiltersCard { display: flex; gap: var(--s-3); align-items: center; flex-wrap: wrap; }
+.asSearch      { flex: 1; background: var(--table-header-bg) !important; min-width: 200px; }
+.asSelect      { padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--r-md); font-size: 14px; color: var(--text); background: var(--table-header-bg); outline: none; cursor: pointer; min-width: 160px; }
+.asSelect:focus { border-color: var(--primary); }
+
+/* Table */
+.asTableCard  { padding: 0; overflow: hidden; }
+.asTableWrap  { overflow-x: auto; }
+.asStudentCell { display: flex; align-items: center; gap: var(--s-2); }
+.asAvatar      { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid var(--border); }
+.asStudentName  { font-size: 14px; font-weight: 600; color: var(--text); }
+.asStudentEmail { font-size: 12px; color: var(--muted); }
+.asProgRow     { display: flex; align-items: center; gap: 8px; }
+.asProgTrack   { width: 80px; height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.asProgFill    { height: 100%; background: var(--primary); border-radius: 999px; }
+.asProgPct     { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.asViewBtn     { background: none; border: 1px solid var(--primary); color: var(--primary); padding: 4px 14px; border-radius: var(--r-sm); font-size: 12px; cursor: pointer; font-weight: 600; }
+.asViewBtn:hover { background: var(--primaryLight); }
+
+/* Pagination */
+.asPagination  { display: flex; justify-content: space-between; align-items: center; padding: var(--s-4); border-top: 1px solid var(--border); flex-wrap: wrap; gap: var(--s-2); }
+.asPagInfo     { font-size: 13px; color: var(--muted); }
+.asPagButtons  { display: flex; gap: 4px; }
+.asPagBtn      { padding: 5px 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: var(--r-sm); font-size: 13px; cursor: pointer; transition: all 0.15s; }
+.asPagBtn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.asPagBtn:disabled { opacity: 0.4; cursor: not-allowed; }
+.asPagActive   { background: var(--text) !important; color: #fff !important; border-color: var(--text) !important; font-weight: 600; }
+
+@media (max-width: 1000px) {
+  .asStatRow { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .asStatRow { grid-template-columns: 1fr; }
+}
