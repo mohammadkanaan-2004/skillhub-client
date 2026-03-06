@@ -1,0 +1,96 @@
+.spPage    { display: flex; flex-direction: column; gap: 24px; }
+.spLoading { display: flex; align-items: center; justify-content: center; height: 200px; color: var(--muted); font-size: 16px; }
+.spSuccess { background: #dcfce7; color: #16a34a; font-size: 13px; font-weight: 600; padding: 10px 14px; border-radius: var(--r-sm); border: 1px solid #86efac; }
+.spError   { background: #fee2e2; color: #dc2626; font-size: 13px; padding: 10px 12px; border-radius: var(--r-sm); border: 1px solid #fca5a5; }
+
+/* ── HEADER ── */
+.spHeader      { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 28px 32px; box-shadow: var(--shadow); flex-wrap: wrap; }
+.spHeaderLeft  { display: flex; align-items: center; gap: 20px; flex: 1; min-width: 0; }
+.spAvatarWrap        { position: relative; flex-shrink: 0; }
+.spAvatarImg         { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; display: block; border: 3px solid var(--primary); }
+.spAvatarBadge       { position: absolute; bottom: 2px; right: 2px; width: 22px; height: 22px; border-radius: 50%; background: #22c55e; border: 2px solid var(--surface); display: flex; align-items: center; justify-content: center; }
+.spAvatarEditOverlay { position: absolute; bottom: 2px; right: 2px; width: 26px; height: 26px; border-radius: 50%; background: var(--primary); border: 2px solid var(--surface); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.spNameInput         { font-size: 18px; font-weight: 700; margin-bottom: 0; }
+.spMutedText         { font-size: 13px; color: var(--muted); margin: 0; font-style: italic; }
+.spHeaderInfo  { flex: 1; min-width: 0; }
+.spName        { font-size: 22px; font-weight: 800; color: var(--text); margin: 0 0 2px; letter-spacing: -0.4px; }
+.spTitle       { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
+.spMeta        { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.spMetaItem    { display: flex; align-items: center; gap: 5px; font-size: 12px; color: var(--muted); font-weight: 500; }
+
+.spHeaderRight { display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+.spRankCard    { background: var(--dark-card); border-radius: var(--r-lg); padding: 16px 20px; display: flex; flex-direction: column; gap: 6px; min-width: 180px; }
+.spRankLabel   { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1px; }
+.spRankName    { font-size: 15px; font-weight: 700; color: #fff; }
+.spRankCerts   { display: flex; align-items: center; gap: 6px; font-size: 12px; color: rgba(255,255,255,0.55); font-weight: 500; }
+.spEditBtn     { background: transparent; border: 1.5px solid var(--border); color: var(--text); padding: 10px 22px; border-radius: var(--r-md); font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.15s; white-space: nowrap; font-family: inherit; }
+.spEditBtn:hover { border-color: var(--primary); color: var(--primary); }
+.spEditBtns    { display: flex; flex-direction: column; gap: 8px; }
+.spSaveBtn     { background: var(--primary); color: #fff; border: none; padding: 10px 22px; border-radius: var(--r-md); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: background 0.15s; white-space: nowrap; }
+.spSaveBtn:hover { background: var(--primaryDark); }
+.spSaveBtn:disabled { opacity: 0.55; cursor: not-allowed; }
+.spCancelBtn   { background: transparent; border: 1px solid var(--border); color: var(--muted); padding: 10px 22px; border-radius: var(--r-md); font-size: 13px; cursor: pointer; font-family: inherit; white-space: nowrap; }
+.spCancelBtn:hover { border-color: #dc2626; color: #dc2626; }
+
+/* ── BODY ROW ── */
+.spBodyRow   { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
+.spBodyLeft  { display: flex; flex-direction: column; gap: 20px; }
+.spBodyRight { display: flex; flex-direction: column; gap: 20px; }
+
+.spCardTitle { font-size: 15px; font-weight: 700; color: var(--text); margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
+
+/* Bio */
+.spBioCard  { }
+.spBioText  { font-size: 14px; color: var(--text); line-height: 1.75; margin: 0; }
+.spInput    { width: 100%; padding: 9px 12px; border: 1.5px solid var(--border); border-radius: var(--r-sm); font-size: 14px; color: var(--text); background: var(--surface); outline: none; font-family: inherit; box-sizing: border-box; transition: border-color 0.15s; }
+.spInput:focus { border-color: var(--primary); }
+.spTextarea { width: 100%; padding: 9px 12px; border: 1.5px solid var(--border); border-radius: var(--r-sm); font-size: 14px; color: var(--text); background: var(--surface); outline: none; resize: vertical; font-family: inherit; line-height: 1.6; box-sizing: border-box; transition: border-color 0.15s; }
+.spTextarea:focus { border-color: var(--primary); }
+.spFieldLabel { display: block; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 5px; }
+
+/* Skills */
+.spSkillsCard { }
+.spSkillTags  { display: flex; flex-wrap: wrap; gap: 8px; }
+.spSkillTag   { background: var(--primaryLight); color: var(--primaryDark); font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 999px; border: 1px solid rgba(100,94,251,0.2); }
+
+/* Contact */
+.spContactCard { }
+.spContactList { display: flex; flex-direction: column; }
+.spContactRow  { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); gap: 12px; }
+.spContactRow:last-child { border-bottom: none; }
+.spContactLabel { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; flex-shrink: 0; }
+.spContactVal   { font-size: 13px; color: var(--text); font-weight: 500; text-align: right; word-break: break-all; }
+
+/* Learning Goals */
+.spGoalsCard      { background: var(--dark-card); border-radius: var(--r-lg); padding: 20px 20px 16px; }
+.spGoalsHeader    { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.spGoalsTitleText { font-size: 15px; font-weight: 700; color: #fff; margin: 0; display: flex; align-items: center; gap: 8px; }
+.spGoalsText      { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.7; margin: 0 0 14px; white-space: pre-wrap; }
+.spGoalsMuted     { font-size: 13px; color: rgba(255,255,255,0.4); margin: 0 0 14px; font-style: italic; }
+.spUpdateGoalsBtn { width: 100%; background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.75); border: 1px solid rgba(255,255,255,0.15); border-radius: var(--r-md); padding: 9px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: all 0.15s; margin-top: 4px; }
+.spUpdateGoalsBtn:hover { background: rgba(255,255,255,0.18); color: #fff; }
+
+/* Profile photo card (edit mode) */
+.spAvatarCard    { }
+.spAvatarPreview { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; margin-top: 12px; border: 2px solid var(--primary); display: block; }
+.spAvatarHint    { font-size: 11px; color: var(--muted); margin: 8px 0 0; line-height: 1.5; }
+
+/* Achievements */
+.spAchievements { }
+.spAchHeader    { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.spViewAll      { background: none; border: none; color: var(--primary); font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; padding: 0; }
+.spViewAll:hover { color: var(--primaryDark); }
+.spAchGrid      { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.spAchCard      { background: var(--primaryLight); border-radius: var(--r-lg); padding: 20px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; border: 1px solid rgba(100,94,251,0.12); }
+.spAchIcon      { font-size: 28px; }
+.spAchName      { font-size: 14px; font-weight: 700; color: var(--text); }
+.spAchDesc      { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+@media (max-width: 1024px) {
+  .spBodyRow { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .spHeader { flex-direction: column; align-items: flex-start; }
+  .spHeaderRight { width: 100%; justify-content: space-between; }
+  .spAchGrid { grid-template-columns: 1fr; }
+}
