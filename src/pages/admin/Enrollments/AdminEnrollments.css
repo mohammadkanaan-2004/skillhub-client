@@ -1,0 +1,84 @@
+.enrPage { display: flex; flex-direction: column; gap: var(--s-5); }
+
+/* Header */
+.enrHeader       { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--s-3); }
+.enrHeaderLeft   { display: flex; align-items: center; gap: var(--s-3); }
+.enrTitle        { font-size: 32px; font-weight: 600; color: var(--text); }
+.enrBadge        { background: var(--primaryLight); color: var(--primaryDark); font-size: 13px; font-weight: 600; padding: 4px 14px; border-radius: 999px; border: 1px solid #c4caff; }
+.enrHeaderRight  { display: flex; align-items: center; gap: var(--s-2); }
+.enrSearch       { background: var(--table-header-bg); border: 1px solid var(--border); border-radius: var(--r-md); padding: 9px 14px; font-size: 14px; color: var(--text); outline: none; min-width: 240px; }
+.enrSearch:focus { border-color: var(--primary); }
+.enrNewBtn       { background: var(--primaryDark); color: #fff; border: none; padding: 9px 18px; border-radius: var(--r-md); font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: background 0.15s; }
+.enrNewBtn:hover { background: var(--primary); }
+
+/* Stat cards */
+.enrStatRow      { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s-4); }
+.enrStatCard     { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow); padding: var(--s-5); display: flex; align-items: center; gap: var(--s-4); }
+.enrStatIcon     { width: 52px; height: 52px; border-radius: var(--r-md); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.enrStatBody     { display: flex; flex-direction: column; gap: 2px; }
+.enrStatLabel    { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.enrStatValue    { font-size: 28px; font-weight: 700; color: var(--text); line-height: 1.1; }
+.enrStatSub      { font-size: 12px; color: var(--muted); }
+
+/* Table card */
+.enrTableCard     { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow); padding: var(--s-5); }
+.enrSectionTitle  { font-size: 18px; font-weight: 600; color: var(--text); margin-bottom: var(--s-4); }
+.enrTableWrap     { overflow-x: auto; }
+.enrLoading, .enrEmpty { color: var(--muted); padding: var(--s-5) 0; }
+
+.enrStudentCell  { display: flex; align-items: center; gap: var(--s-2); }
+.enrAvatar       { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid var(--border); }
+
+.enrProgressWrap  { display: flex; align-items: center; gap: 8px; }
+.enrProgressTrack { flex: 1; min-width: 80px; height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
+.enrProgressFill  { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.3s; }
+.enrProgressPct   { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.enrNotesCell     { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 13px; }
+
+.enrActionBtn       { background: none; border: 1px solid var(--primary); color: var(--primary); padding: 4px 12px; border-radius: var(--r-sm); font-size: 12px; cursor: pointer; font-weight: 600; }
+.enrActionBtn:hover { background: var(--primaryLight); }
+
+/* Pagination */
+.enrPagination  { display: flex; justify-content: space-between; align-items: center; margin-top: var(--s-4); flex-wrap: wrap; gap: var(--s-2); }
+.enrPagInfo     { font-size: 13px; color: var(--muted); }
+.enrPagButtons  { display: flex; gap: 4px; flex-wrap: wrap; }
+.enrPagBtn      { padding: 5px 12px; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: var(--r-sm); font-size: 13px; cursor: pointer; transition: all 0.15s; }
+.enrPagBtn:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.enrPagBtn:disabled  { opacity: 0.4; cursor: not-allowed; }
+.enrPagActive        { background: var(--text); color: #fff !important; border-color: var(--text) !important; font-weight: 600; }
+
+/* Bottom row */
+.enrBottomRow    { display: grid; grid-template-columns: 1fr 340px; gap: var(--s-4); align-items: start; }
+.enrActivityCard { display: flex; flex-direction: column; gap: var(--s-3); }
+.enrCardTitle    { font-size: 16px; font-weight: 600; color: var(--text); }
+.enrActivityList { list-style: none; display: flex; flex-direction: column; gap: var(--s-3); }
+.enrActivityItem { display: flex; align-items: flex-start; gap: var(--s-2); padding-bottom: var(--s-3); border-bottom: 1px solid var(--border); }
+.enrActivityItem:last-child { border-bottom: none; padding-bottom: 0; }
+.enrActivityDot  { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); flex-shrink: 0; margin-top: 4px; }
+.enrActivityBody { flex: 1; }
+.enrActivityName { font-size: 14px; font-weight: 600; color: var(--text); }
+.enrActivityCourse { font-size: 12px; color: var(--muted); }
+.enrActivityDate { font-size: 12px; color: var(--muted); white-space: nowrap; }
+
+.enrRightCol     { display: flex; flex-direction: column; gap: var(--s-4); }
+
+.enrDarkCard     { background: var(--dark-card); border-radius: var(--r-lg); padding: var(--s-5); min-height: 160px; display: flex; align-items: center; justify-content: center; }
+.enrDarkGraphic  { display: flex; flex-direction: column; align-items: center; gap: var(--s-2); text-align: center; }
+.enrDarkLabel    { color: #fff; font-size: 15px; font-weight: 600; }
+.enrDarkSub      { color: rgba(255,255,255,0.5); font-size: 12px; }
+
+.enrInsightsCard { display: flex; flex-direction: column; gap: var(--s-2); }
+.enrInsightRow   { display: flex; justify-content: space-between; align-items: center; padding: var(--s-2) 0; border-bottom: 1px solid var(--border); }
+.enrInsightRow:last-child { border-bottom: none; }
+.enrInsightLabel { font-size: 14px; color: var(--muted); }
+.enrInsightVal   { font-size: 16px; font-weight: 700; color: var(--text); }
+
+/* Modal */
+.enrModalOverlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; z-index: 1000; }
+.enrModal        { background: var(--surface); border-radius: var(--r-lg); padding: var(--s-6); width: 100%; max-width: 400px; box-shadow: var(--shadowMd); }
+.enrModal h3     { font-size: 20px; font-weight: 700; color: var(--text); }
+
+@media (max-width: 900px) {
+  .enrStatRow   { grid-template-columns: 1fr; }
+  .enrBottomRow { grid-template-columns: 1fr; }
+}

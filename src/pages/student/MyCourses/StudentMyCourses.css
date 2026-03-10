@@ -1,0 +1,82 @@
+.mcPage  { display: flex; flex-direction: column; gap: 24px; }
+.mcMuted { color: var(--muted); font-size: 13px; }
+.mcEmpty { color: var(--muted); font-size: 14px; padding: 32px 0; }
+.mcBrowseLink { background: none; border: none; color: var(--primary); font-weight: 600; cursor: pointer; font-size: 14px; }
+
+.mcHeader     { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.mcHeaderLeft { display: flex; align-items: center; gap: 14px; }
+.mcHeaderAvatar { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 3px solid var(--primary); flex-shrink: 0; }
+.mcTitle      { font-size: 28px; font-weight: 800; color: var(--text); margin: 0; letter-spacing: -0.6px; }
+.mcSub        { font-size: 13px; color: var(--muted); margin: 3px 0 0; }
+.mcSearchWrap { position: relative; }
+.mcSearchIcon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.mcSearchInput { background: #f5f7ff; border: 1.5px solid var(--border); border-radius: var(--r-xl); padding: 9px 16px 9px 36px; font-size: 14px; color: var(--text); outline: none; font-family: inherit; min-width: 220px; transition: border-color 0.15s; }
+.mcSearchInput:focus { border-color: var(--primary); }
+
+/* ── Top bento ── */
+.mcTopBento   { display: grid; grid-template-columns: 1fr 300px; gap: 20px; align-items: start; }
+
+/* Featured card — real image background */
+.mcFeaturedCard { border-radius: 20px; overflow: hidden; min-height: 280px; position: relative; display: flex; }
+.mcFeatBgImg    { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mcFeatOverlay  { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(19,27,46,0.92) 0%, rgba(19,27,46,0.70) 100%); }
+.mcFeatContent  { position: relative; z-index: 1; padding: 32px; display: flex; flex-direction: column; gap: 16px; width: 100%; }
+
+.mcFeatBadge   { display: inline-block; font-size: 10px; font-weight: 700; color: var(--primary); background: rgba(100,94,251,0.2); padding: 4px 12px; border-radius: 999px; letter-spacing: 1px; width: fit-content; border: 1px solid rgba(100,94,251,0.3); }
+.mcFeatTitle   { font-size: 22px; font-weight: 800; color: #fff; line-height: 1.25; margin: 0; letter-spacing: -0.5px; }
+.mcFeatStudents { display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(255,255,255,0.55); }
+.mcFeatStudentDot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; flex-shrink: 0; }
+.mcFeatProgSection { display: flex; flex-direction: column; gap: 6px; }
+.mcFeatProgLabel { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.4); letter-spacing: 0.8px; text-transform: uppercase; }
+.mcFeatProgRow  { display: flex; align-items: center; gap: 10px; }
+.mcFeatProgTrack { flex: 1; height: 5px; background: rgba(255,255,255,0.15); border-radius: 999px; overflow: hidden; }
+.mcFeatProgFill  { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.4s; }
+.mcFeatProgPct   { font-size: 12px; color: rgba(255,255,255,0.7); font-weight: 600; white-space: nowrap; }
+.mcFeatBtn     { display: inline-flex; align-items: center; background: var(--primary); color: #fff; border: none; padding: 12px 22px; border-radius: var(--r-md); font-size: 13px; font-weight: 700; cursor: pointer; transition: background 0.15s; align-self: flex-start; font-family: inherit; }
+.mcFeatBtn:hover { background: var(--primaryDark); }
+.mcNoFeatured  { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.mcBrowseBtn   { background: var(--primary); color: #fff; border: none; border-radius: var(--r-md); padding: 10px 20px; font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit; }
+
+/* Right column */
+.mcTopRight   { display: flex; flex-direction: column; gap: 16px; }
+.mcCardTitle  { font-size: 15px; font-weight: 700; color: var(--text); margin: 0; }
+.mcWeeklyCard { display: flex; flex-direction: column; gap: 12px; }
+.mcWeeklyHeader { display: flex; justify-content: space-between; align-items: center; }
+.mcWeeklySub  { font-size: 13px; color: var(--muted); line-height: 1.5; margin: 0; }
+.mcWeeklyBadge { display: flex; align-items: center; gap: 10px; background: var(--primaryLight); border-radius: var(--r-md); padding: 12px; }
+.mcBadgeIcon  { font-size: 24px; }
+.mcBadgeTitle { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.mcBadgeName  { font-size: 13px; font-weight: 700; color: var(--primaryDark); }
+.mcQuickCard  { display: flex; flex-direction: column; }
+.mcQuickLink  { display: flex; align-items: center; gap: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-md); padding: 10px 14px; font-size: 13px; font-weight: 500; color: var(--text); cursor: pointer; margin-bottom: 8px; transition: all 0.15s; font-family: inherit; text-align: left; }
+.mcQuickLink:last-child { margin-bottom: 0; }
+.mcQuickLink:hover { border-color: var(--primary); color: var(--primary); background: var(--primaryLight); }
+
+/* ── Ongoing Courses ── */
+.mcOngoing       { display: flex; flex-direction: column; gap: 16px; }
+.mcOngoingHeader { display: flex; justify-content: space-between; align-items: center; }
+.mcSectionTitle  { font-size: 20px; font-weight: 800; color: var(--text); margin: 0; letter-spacing: -0.4px; }
+.mcViewToggle    { display: flex; gap: 4px; }
+.mcToggleBtn     { width: 32px; height: 32px; border: 1.5px solid var(--border); background: var(--surface); color: var(--muted); border-radius: var(--r-sm); cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+.mcToggleActive  { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+.mcCourseGrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.mcCourseCard { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; transition: box-shadow 0.2s, transform 0.2s; }
+.mcCourseCard:hover { box-shadow: var(--shadowHover); transform: translateY(-2px); }
+
+.mcCourseThumb { height: 160px; overflow: hidden; }
+.mcThumbImg    { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
+.mcCourseCard:hover .mcThumbImg { transform: scale(1.04); }
+
+.mcCourseBody  { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.mcCourseName  { font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.35; margin: 0; }
+.mcCourseMeta  { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px; }
+.mcProgLabel   { font-size: 12px; color: var(--muted); font-weight: 600; }
+.mcLearners    { font-size: 11px; color: var(--muted); }
+.mcCourseProgTrack { height: 4px; background: var(--border); border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+.mcCourseProgFill  { height: 100%; background: var(--primary); border-radius: 999px; }
+.mcCourseBtn   { width: 100%; background: var(--text); color: #fff; border: none; border-radius: var(--r-md); padding: 10px; font-size: 13px; font-weight: 600; cursor: pointer; font-family: inherit; transition: background 0.15s; margin-top: auto; }
+.mcCourseBtn:hover { background: var(--primaryDark); }
+
+@media (max-width: 1024px) { .mcTopBento { grid-template-columns: 1fr; } .mcCourseGrid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 640px)  { .mcCourseGrid { grid-template-columns: 1fr; } .mcHeader { flex-direction: column; align-items: flex-start; } }
