@@ -1,9 +1,10 @@
 import { NavLink, useNavigate } from "react-router-dom";
-import { clearSession } from "../../../auth/session";
+import { clearSession, getEmail } from "../../../auth/session";
 import "./AdminSidebar.css";
 
 function AdminSidebar() {
-  const navigate = useNavigate();
+  const navigate   = useNavigate();
+  const adminEmail = getEmail();
 
   const linkClass = ({ isActive }) => (isActive ? "sideNavLink isActive" : "sideNavLink");
 
@@ -32,7 +33,7 @@ function AdminSidebar() {
         <div className="sidebarUser">
           <div className="sidebarAvatar">A</div>
           <div>
-            <div className="sidebarUserName">Admin</div>
+            <div className="sidebarUserName">{adminEmail || "Admin"}</div>
             <div className="sidebarUserRole">Administrator</div>
           </div>
         </div>
