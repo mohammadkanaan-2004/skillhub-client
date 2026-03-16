@@ -1,53 +1,93 @@
 # SkillHub Frontend
 
-React + Vite frontend for the SkillHub Training Academy platform.
+React + Vite single-page application for the SkillHub Training Academy platform.
 
 ## Tech Stack
-- React 19
-- React Router DOM 7
-- Vite
-- Pure CSS (design tokens + global styles)
+
+- **Framework:** React 19
+- **Router:** React Router DOM 7
+- **Build tool:** Vite 6 with SWC
+- **Styling:** Pure CSS with custom design tokens (no CSS-in-JS, no Tailwind)
+
+## Prerequisites
+
+- Node.js 18+
+- A running instance of [skillhub-server](https://github.com/mohammadkanaan-2004/skillhub-server)
 
 ## Setup
 
 ```bash
-cp .env.sample .env
-# Edit .env — set VITE_API_BASE=http://localhost:5000/api
+# 1. Clone the repository
+git clone https://github.com/mohammadkanaan-2004/skillhub-client.git
+cd skillhub-client
+
+# 2. Install dependencies
 npm install
+
+# 3. Configure environment
+cp .env.sample .env
+# Edit .env — set VITE_API_BASE to point at your running backend
+
+# 4. Start the dev server
 npm run dev
 ```
 
-## Folder Structure
+## Environment Variables
 
-```
-src/
-  api/            HTTP abstraction layer (one file per domain)
-  auth/           Session management + route guard
-  components/
-    common/       PageHeader, StatCard, SectionCard, PrimaryButton, Tabs
-    form/         TextInput, SelectInput, FormCard
-    navigation/   AdminSidebar, StudentSidebar
-    admin/        CoursesTable, EnrolledStudentsTable
-    student/      CourseCard, ProgressBar
-    profile/      ProfileCard
-  layouts/        AdminLayout, StudentLayout
-  pages/
-    landing/      Public marketing page
-    auth/         Login, Signup
-    admin/        Dashboard, Courses, Students
-    student/      Dashboard, Courses, MyCourses, CourseView, Profile
-  routes/         AppRoutes.jsx (all routes in one file)
-  styles/         tokens.css, globals.css
+| Variable         | Description                     | Example                         |
+|------------------|---------------------------------|---------------------------------|
+| `VITE_API_BASE`   | Base URL of the backend API     | `http://localhost:5000/api`     |
+| `VITE_ADVICE_API` | Advice Slip API URL (optional)  | `https://api.adviceslip.com/advice` |
+
+## Build for Production
+
+```bash
+npm run build    # outputs to dist/
+npm run preview  # preview the production build locally
 ```
 
-## Roles & Routes
+## Project Structure
 
-| Role    | Routes |
-|---------|--------|
-| Admin   | /admin/dashboard, /admin/courses, /admin/students |
+```
+skillhub-client/
+├── public/
+├── src/
+│   ├── api/               One file per backend domain (http.js + per-resource)
+│   ├── auth/              Session helpers + RequireRole route guard
+│   ├── components/
+│   │   ├── common/        Shared UI: StatCard, SectionCard, PageHeader, PrimaryButton, Tabs
+│   │   ├── form/          TextInput, SelectInput, FormCard
+│   │   ├── navigation/    AdminSidebar, StudentSidebar
+│   │   ├── admin/         CoursesTable, EnrolledStudentsTable
+│   │   ├── student/       CourseCard, ProgressBar
+│   │   └── profile/       ProfileCard
+│   ├── layouts/           AdminLayout, StudentLayout, CourseViewLayout
+│   ├── pages/
+│   │   ├── landing/       Public marketing page
+│   │   ├── auth/          Login, Signup
+│   │   ├── admin/         Dashboard, Courses, Students, Enrollments
+│   │   └── student/       Dashboard, Courses, MyCourses, CourseView, Profile
+│   ├── routes/            AppRoutes.jsx — all routes in one file
+│   ├── services/          adviceService.js
+│   └── styles/            tokens.css (design tokens), globals.css
+├── index.html
+└── vite.config.js
+```
+
+## User Roles & Routes
+
+| Role    | Protected Routes                                                    |
+|---------|---------------------------------------------------------------------|
+| Admin   | /admin/dashboard, /admin/courses, /admin/students, /admin/enrollments |
 | Student | /student/dashboard, /student/courses, /student/my-courses, /student/profile |
 
 ## Auth Flow
-1. Login → POST /api/auth/login → returns `{ ok, user: { id, role, studentId } }`
-2. Session stored in localStorage under key `skillhub_session_v1`
-3. `RequireRole` HOC guards routes — redirects to /login if not authenticated
+
+1. User submits login form → `POST /api/auth/login`
+2. Backend returns `{ ok, token, user: { id, role, studentId, email } }`
+3. Session stored in `localStorage` under key `skillhub_session_v1`
+4. `RequireRole` component guards each section — redirects to `/login` if not authenticated or wrong role
+
+## Design Tokens
+
+Primary color: `#4F46E5` (Indigo). All colors, spacing, shadows, and border radii are defined as CSS custom properties in `src/styles/tokens.css`.
