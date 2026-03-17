@@ -1,0 +1,88 @@
+.sidebar {
+  width: var(--sidebar-w);
+  min-height: 100vh;
+  background: var(--student-sidebar-bg);
+  border-right: 1px solid #D0DFFF;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+/* Brand */
+.sidebarBrand   { padding: 28px 20px 20px; }
+.sidebarLogo    { font-size: 18px; font-weight: 800; color: var(--text); letter-spacing: -0.5px; }
+.sidebarTagline { font-size: 11px; color: var(--muted); margin-top: 2px; font-weight: 500; }
+
+/* Nav */
+.sidebarNav { display: flex; flex-direction: column; padding: 4px 12px; gap: 2px; }
+
+.sideNavLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: var(--r-md);
+  transition: background 0.15s, color 0.15s;
+}
+.sideNavIcon { display: flex; align-items: center; flex-shrink: 0; opacity: 0.7; }
+.sideNavLink:hover { background: rgba(100,94,251,0.07); color: var(--primary); }
+.sideNavLink:hover .sideNavIcon { opacity: 1; }
+.sideNavLink.isActive {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+.sideNavLink.isActive .sideNavIcon { opacity: 1; }
+
+.sidebarSpacer { flex: 1; }
+
+/* Footer */
+.sidebarFooter {
+  padding: 16px 12px;
+  border-top: 1px solid #D0DFFF;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sidebarUser {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 4px;
+}
+.sidebarAvatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--stat-purple); color: var(--primaryDark);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; flex-shrink: 0;
+}
+.sidebarAvatarImg {
+  width: 36px; height: 36px; border-radius: 50%;
+  object-fit: cover; flex-shrink: 0;
+  border: 2px solid var(--primary);
+}
+.sidebarUserInfo  { min-width: 0; }
+.sidebarUserName  { font-size: 12px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sidebarUserRole  { font-size: 11px; color: var(--muted); }
+
+.goToClassroomBtn {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  width: 100%; background: var(--text); color: #fff;
+  border: none; border-radius: var(--r-md); padding: 11px 16px;
+  font-size: 13px; font-weight: 600; font-family: inherit;
+  text-decoration: none; cursor: pointer; transition: background 0.15s;
+}
+.goToClassroomBtn:hover { background: #1a2f4a; }
+.goArrow { font-size: 15px; }
+
+.logoutBtn {
+  width: 100%; background: transparent; border: 1px solid #D0DFFF;
+  color: var(--muted); padding: 8px; border-radius: var(--r-sm);
+  font-size: 12px; cursor: pointer; transition: all 0.15s; font-family: inherit;
+}
+.logoutBtn:hover { background: rgba(100,94,251,0.07); color: var(--primary); border-color: var(--primary); }

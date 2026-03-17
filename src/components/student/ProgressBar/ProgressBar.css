@@ -1,0 +1,4 @@
+.progressBarWrap { display: flex; align-items: center; gap: 10px; }
+.progressTrack   { flex: 1; height: 8px; background: var(--stat-blue); border-radius: 999px; overflow: hidden; }
+.progressFill    { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.4s ease; }
+.progressLabel   { font-size: 13px; font-weight: 600; color: var(--primary); min-width: 36px; text-align: right; }

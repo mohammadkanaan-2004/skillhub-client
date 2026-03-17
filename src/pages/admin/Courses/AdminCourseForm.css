@@ -1,0 +1,73 @@
+.cfPage    { display: flex; flex-direction: column; gap: var(--s-5); }
+.cfLoading { color: var(--muted); padding: var(--s-6); }
+
+/* Header */
+.cfHeader   { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--s-3); }
+.cfBreadcrumb { font-size: 12px; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+.cfTitle    { font-size: 32px; font-weight: 700; color: var(--text); margin: 0 0 4px; }
+.cfSubtitle { font-size: 14px; color: var(--muted); margin: 0; }
+.cfBackBtn  { background: var(--surface); border: 1px solid var(--border); color: var(--text); padding: 9px 18px; border-radius: var(--r-md); font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: all 0.15s; }
+.cfBackBtn:hover { border-color: var(--primary); color: var(--primary); }
+
+/* Error */
+.cfError { background: #fee2e2; color: var(--error); font-size: 13px; padding: 10px 14px; border-radius: var(--r-md); border: 1px solid #fca5a5; }
+
+/* Body layout */
+.cfBody  { display: grid; grid-template-columns: 1fr 280px; gap: var(--s-4); align-items: start; }
+.cfLeft  { display: flex; flex-direction: column; gap: var(--s-4); }
+.cfRight { display: flex; flex-direction: column; gap: var(--s-3); position: sticky; top: 24px; }
+
+/* Card */
+.cfCard      { display: flex; flex-direction: column; gap: var(--s-4); }
+.cfCardTitle { font-size: 16px; font-weight: 700; color: var(--text); padding-bottom: var(--s-3); border-bottom: 1px solid var(--border); }
+
+/* Field */
+.cfField { display: flex; flex-direction: column; gap: 6px; }
+.cfLabel { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+.cfInput { border: 1px solid var(--border); border-radius: var(--r-md); padding: 10px 14px; font-size: 14px; color: var(--text); background: var(--bg); outline: none; font-family: inherit; transition: border-color 0.15s; width: 100%; box-sizing: border-box; }
+.cfInput:focus { border-color: var(--primary); background: #fff; }
+.cfTextarea { resize: vertical; min-height: 100px; }
+.cfSelect   { cursor: pointer; }
+
+/* Grids */
+.cfGrid2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-3); }
+.cfGrid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--s-3); }
+
+/* Materials */
+.cfMatAdd    { display: flex; align-items: flex-end; gap: var(--s-2); flex-wrap: wrap; padding: var(--s-3); background: var(--table-header-bg); border-radius: var(--r-md); border: 1px solid var(--border); }
+.cfAddMatBtn { background: var(--text); color: #fff; border: none; padding: 10px 20px; border-radius: var(--r-md); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; align-self: flex-end; margin-bottom: 0; flex-shrink: 0; transition: background 0.15s; }
+.cfAddMatBtn:hover { background: var(--primaryDark); }
+.cfMatTable  { margin-top: var(--s-2); }
+.cfMatNum    { color: var(--muted); font-size: 13px; width: 32px; }
+.cfTypePill  { font-size: 11px; font-weight: 600; color: var(--primaryDark); background: var(--primaryLight); padding: 2px 8px; border-radius: 999px; text-transform: capitalize; }
+.cfUrlCell   { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.cfUrlCell a { color: var(--primary); text-decoration: none; }
+.cfUrlCell a:hover { text-decoration: underline; }
+.cfRemoveBtn { background: none; border: 1px solid var(--error); color: var(--error); padding: 3px 10px; border-radius: var(--r-sm); font-size: 12px; cursor: pointer; font-weight: 600; }
+.cfRemoveBtn:hover { background: var(--error); color: #fff; }
+.cfNoMat     { color: var(--muted); font-size: 13px; text-align: center; padding: var(--s-4); }
+
+/* Summary card */
+.cfSummaryCard  { gap: var(--s-2); }
+.cfSummaryRow   { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.cfSummaryRow:last-child { border-bottom: none; }
+.cfSummaryLabel { font-size: 13px; color: var(--muted); }
+.cfSummaryVal   { font-size: 13px; font-weight: 600; color: var(--text); }
+
+/* Actions */
+.cfActions    { display: flex; flex-direction: column; gap: var(--s-2); }
+.cfSubmitBtn  { background: var(--text); color: #fff; border: none; padding: 12px; border-radius: var(--r-md); font-size: 14px; font-weight: 700; cursor: pointer; width: 100%; transition: background 0.15s; }
+.cfSubmitBtn:hover:not(:disabled) { background: var(--primaryDark); }
+.cfSubmitBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+.cfCancelBtn  { background: none; border: 1px solid var(--border); color: var(--muted); padding: 10px; border-radius: var(--r-md); font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; transition: all 0.15s; }
+.cfCancelBtn:hover { border-color: var(--text); color: var(--text); }
+
+@media (max-width: 900px) {
+  .cfBody  { grid-template-columns: 1fr; }
+  .cfRight { position: static; }
+  .cfGrid3 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .cfGrid2, .cfGrid3 { grid-template-columns: 1fr; }
+  .cfMatAdd { flex-direction: column; }
+}

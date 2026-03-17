@@ -1,0 +1,85 @@
+.cvLayout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--bg);
+}
+
+.cvTopNav {
+  height: 80px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  padding: 0 32px;
+  gap: 32px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(11,28,48,0.06);
+}
+
+.cvNavLogo {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cvNavLinks {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex: 1;
+  justify-content: center;
+}
+
+.cvNavLink {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+  transition: color 0.15s;
+}
+.cvNavLink:hover { color: var(--primary); }
+
+.cvNavActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.cvNavBtnOutline {
+  padding: 8px 18px;
+  border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+.cvNavBtnOutline:hover { border-color: var(--primary); color: var(--primary); }
+
+.cvNavBtnFilled {
+  padding: 8px 18px;
+  border-radius: var(--r-md);
+  border: none;
+  background: #0B1C30;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.cvNavBtnFilled:hover { background: #1a2f4a; }
+
+.cvContent {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}

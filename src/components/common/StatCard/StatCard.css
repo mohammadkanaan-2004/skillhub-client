@@ -1,0 +1,15 @@
+.statCard    { display: flex; flex-direction: column; gap: 6px; }
+.statCardTop { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.statIconBox {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.statIconEmoji { font-size: 20px; }
+.statLabel     { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.statValue     { font-size: 32px; font-weight: 600; color: var(--text); letter-spacing: -0.5px; }
+.statSubtext   { font-size: 12px; color: var(--muted); }

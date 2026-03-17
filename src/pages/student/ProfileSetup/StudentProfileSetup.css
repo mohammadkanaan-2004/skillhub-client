@@ -1,0 +1,91 @@
+.psPage    { min-height: 100vh; background: var(--bg); display: flex; flex-direction: column; }
+.psLoading { display: flex; align-items: center; justify-content: center; height: 100vh; color: var(--muted); font-size: 16px; }
+
+/* ── Top bar ── */
+.psTopBar  { display: flex; align-items: center; justify-content: space-between; padding: 16px 40px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.psLogo    { font-size: 18px; font-weight: 800; color: var(--primary); letter-spacing: -0.5px; }
+.psSkipTop { background: none; border: none; color: var(--muted); font-size: 13px; cursor: pointer; font-family: inherit; font-weight: 600; padding: 0; }
+.psSkipTop:hover { color: var(--text); }
+
+/* ── Body layout ── */
+.psBody  { flex: 1; display: grid; grid-template-columns: 340px 1fr; max-width: 1080px; margin: 0 auto; width: 100%; gap: 48px; padding: 48px 40px; align-items: start; }
+
+/* ── Left panel ── */
+.psLeft         { display: flex; flex-direction: column; gap: 32px; }
+.psWelcome      { }
+.psWelcomeIcon  { font-size: 40px; margin-bottom: 12px; }
+.psWelcomeTitle { font-size: 24px; font-weight: 800; color: var(--text); margin: 0 0 10px; letter-spacing: -0.5px; }
+.psWelcomeSub   { font-size: 14px; color: var(--muted); line-height: 1.7; margin: 0; }
+
+/* Step list */
+.psStepList    { display: flex; flex-direction: column; gap: 12px; }
+.psStepItem    { display: flex; align-items: center; gap: 12px; opacity: 0.4; transition: opacity 0.2s; }
+.psStepActive  { opacity: 1; }
+.psStepDone    { opacity: 0.7; }
+.psStepDot     { width: 28px; height: 28px; border-radius: 50%; background: var(--border); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: var(--muted); flex-shrink: 0; transition: background 0.2s; }
+.psStepActive .psStepDot { background: var(--primary); color: #fff; }
+.psStepDone .psStepDot   { background: #22c55e; }
+.psStepLabel   { font-size: 14px; font-weight: 600; color: var(--text); }
+
+/* Benefits */
+.psBenefits { display: flex; flex-direction: column; gap: 10px; }
+.psBenefit  { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.psBenefit span { color: #22c55e; font-weight: 700; font-size: 15px; }
+
+/* ── Right card ── */
+.psRight { }
+.psCard  { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
+
+/* Progress bar */
+.psProgress     { height: 4px; background: var(--border); }
+.psProgressFill { height: 100%; background: var(--primary); border-radius: 0 4px 4px 0; transition: width 0.4s ease; }
+
+/* Step content */
+.psStep      { padding: 36px 40px 32px; }
+.psStepTitle { font-size: 20px; font-weight: 800; color: var(--text); margin: 0 0 6px; }
+.psStepSub   { font-size: 14px; color: var(--muted); margin: 0 0 28px; }
+
+.psError { background: #fee2e2; color: #dc2626; font-size: 13px; padding: 10px 12px; border-radius: var(--r-sm); border: 1px solid #fca5a5; margin: 0 40px 16px; }
+
+/* Fields */
+.psField   { margin-bottom: 20px; }
+.psLabel   { display: block; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+.psInput   { width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--r-sm); font-size: 14px; color: var(--text); background: var(--bg); outline: none; font-family: inherit; box-sizing: border-box; transition: border-color 0.15s; }
+.psInput:focus    { border-color: var(--primary); background: var(--surface); }
+.psTextarea       { resize: vertical; line-height: 1.6; }
+.psHint           { font-size: 11px; color: var(--muted); margin-top: 5px; display: block; }
+.psAvatarPreview  { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; margin-top: 10px; border: 2px solid var(--primary); display: block; }
+
+/* Actions row */
+.psActions  { display: flex; align-items: center; gap: 12px; margin-top: 28px; }
+.psNextBtn  { background: var(--primary); color: #fff; border: none; padding: 12px 28px; border-radius: var(--r-md); font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+.psNextBtn:hover { background: var(--primaryDark); }
+.psFinishBtn { background: #22c55e; color: #fff; border: none; padding: 12px 28px; border-radius: var(--r-md); font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+.psFinishBtn:hover { background: #16a34a; }
+.psFinishBtn:disabled { opacity: 0.55; cursor: not-allowed; }
+.psBackBtn  { background: transparent; border: 1.5px solid var(--border); color: var(--muted); padding: 12px 20px; border-radius: var(--r-md); font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+.psBackBtn:hover { border-color: var(--text); color: var(--text); }
+.psSkipBtn  { background: none; border: none; color: var(--muted); font-size: 13px; cursor: pointer; font-family: inherit; padding: 0; margin-left: auto; }
+.psSkipBtn:hover { color: var(--text); }
+
+/* ── Done step ── */
+.psDoneStep   { text-align: center; }
+.psDoneIcon   { font-size: 56px; margin-bottom: 16px; }
+.psDoneStep .psStepSub { margin-bottom: 20px; }
+.psDoneStep .psActions { justify-content: center; }
+
+/* Summary */
+.psSummary       { background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 20px; text-align: left; }
+.psSummaryAvatar { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); margin-bottom: 12px; display: block; }
+.psSummaryName   { font-size: 18px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+.psSummaryDetail { font-size: 13px; color: var(--muted); margin-bottom: 4px; line-height: 1.5; }
+.psSummaryBio    { color: var(--text); }
+.psSummarySkills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.psSummarySkillTag { background: var(--primaryLight); color: var(--primaryDark); font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(100,94,251,0.2); }
+
+@media (max-width: 768px) {
+  .psBody { grid-template-columns: 1fr; padding: 24px 20px; gap: 24px; }
+  .psLeft { display: none; }
+  .psStep { padding: 24px 20px; }
+  .psTopBar { padding: 14px 20px; }
+}
