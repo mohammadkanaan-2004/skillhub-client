@@ -5,7 +5,7 @@ import "./AdminCourseForm.css";
 
 const LEVEL_OPTIONS    = ["beginner", "intermediate", "advanced"];
 const CATEGORY_OPTIONS = ["Web Development", "Frontend", "Backend", "Data Science", "Design", "General"];
-const MAT_TYPES        = ["video", "doc", "quiz"];
+const MAT_TYPES        = ["video"];
 
 const EMPTY = {
   title: "", description: "", category: "General", level: "beginner",
@@ -240,7 +240,7 @@ export default function AdminCourseForm() {
               )}
 
               {form.materials.length === 0 && (
-                <div className="cfNoMat">No materials added yet. Use the form above to add lessons, quizzes, and docs.</div>
+                <div className="cfNoMat">No materials added yet. Use the form above to add video lessons.</div>
               )}
             </div>
           </div>
